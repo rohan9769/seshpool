@@ -9,7 +9,7 @@ import sys
 from typing import List, Optional
 
 from seshpool import __version__
-from seshpool.sessions import Session, ago, discover
+from seshpool.sessions import Session, ago, discover, when
 
 
 EPILOG = """\
@@ -49,7 +49,8 @@ def build_parser() -> argparse.ArgumentParser:
         ("pick", "open the interactive picker (the default)",
          "Open the interactive picker. Enter resumes the selected session."),
         ("list", "print sessions as a table",
-         "Print sessions as a table: ● if open now, short id, title, project, last used."),
+         "Print sessions as a table: ● if open now, short id, title, project, "
+         "date last used and how long ago."),
     ):
         add_filters(sub.add_parser(name, help=help_, description=desc), defaults=False)
     r = sub.add_parser(
@@ -100,13 +101,13 @@ def print_table(sessions: List[Session]) -> None:
         return
     width = shutil.get_terminal_size((120, 20)).columns
     proj_w = min(22, max(len(s.project) for s in sessions))
-    title_w = max(20, width - proj_w - 8 - 10 - 8)
+    title_w = max(20, width - proj_w - 8 - 12 - 10 - 10)
     for s in sessions:
         mark = "●" if s.is_live else " "
         title = s.title if len(s.title) <= title_w else s.title[: title_w - 1] + "…"
         print(
             f"{mark} {s.id[:8]}  {title.ljust(title_w)}  "
-            f"{s.project[:proj_w].ljust(proj_w)}  {ago(s.modified):>8}"
+            f"{s.project[:proj_w].ljust(proj_w)}  {when(s.modified):<12}  {ago(s.modified):>8}"
         )
 
 

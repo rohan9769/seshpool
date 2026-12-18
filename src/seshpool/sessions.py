@@ -57,6 +57,14 @@ def ago(ts: float, now: Optional[float] = None) -> str:
     return "just now"
 
 
+def when(ts: float, now: Optional[float] = None) -> str:
+    """Local date and time, e.g. 'Dec 17 18:51'; the year replaces the time for older years."""
+    t = time.localtime(ts)
+    if t.tm_year == time.localtime(now or time.time()).tm_year:
+        return time.strftime("%b %d %H:%M", t)
+    return time.strftime("%b %d  %Y", t)
+
+
 def _clean(text: str) -> str:
     text = " ".join(text.split())
     if len(text) > TITLE_MAX:

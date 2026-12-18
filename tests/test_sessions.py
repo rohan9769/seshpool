@@ -66,3 +66,13 @@ def test_discover_orders_filters_and_marks_live(tmp_path):
 
     here = discover(home=home, cwd=str(tmp_path))
     assert [s.id for s in here] == ["old"]
+
+
+def test_when_shows_time_this_year_and_year_otherwise():
+    import time
+    from seshpool.sessions import when
+    now = time.mktime((2026, 12, 17, 12, 0, 0, 0, 0, -1))
+    this_year = time.mktime((2026, 3, 5, 9, 7, 0, 0, 0, -1))
+    last_year = time.mktime((2025, 11, 30, 23, 59, 0, 0, 0, -1))
+    assert when(this_year, now) == "Mar 05 09:07"
+    assert when(last_year, now) == "Nov 30  2025"

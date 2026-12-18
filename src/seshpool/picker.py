@@ -5,7 +5,7 @@ from __future__ import annotations
 import curses
 from typing import List, Optional
 
-from seshpool.sessions import Session, ago
+from seshpool.sessions import Session, ago, when
 
 HELP = "↑/↓ j/k tab move · enter resume · / filter · q quit"
 
@@ -56,7 +56,8 @@ def _run(scr, sessions: List[Session]) -> Optional[Session]:
 
         proj_w = min(22, max((len(s.project) for s in shown), default=8))
         age_w = 9
-        title_w = max(10, w - proj_w - age_w - 8)
+        date_w = 12
+        title_w = max(10, w - proj_w - date_w - age_w - 9)
         for row, s in enumerate(shown[top : top + list_h]):
             idx = top + row
             y = row + 2
@@ -69,7 +70,9 @@ def _run(scr, sessions: List[Session]) -> Optional[Session]:
             _put(scr, y, 4, s.title.ljust(title_w)[:title_w], w, base)
             x = 4 + title_w + 1
             _put(scr, y, x, s.project[:proj_w].ljust(proj_w), w, base | cyan)
-            _put(scr, y, x + proj_w + 1, ago(s.modified).rjust(age_w), w, base | dim)
+            x += proj_w + 1
+            _put(scr, y, x, when(s.modified).ljust(date_w), w, base)
+            _put(scr, y, x + date_w + 1, ago(s.modified).rjust(age_w), w, base | dim)
 
         if not shown:
             _put(scr, 2, 4, "no sessions match", w, dim)

@@ -12,17 +12,20 @@ bookkeeping for you.
 
 ```
  seshpool — 4 sessions
-› ● Add dark mode to settings page             weather-app   just now
-  ● Fix flaky login tests                      shop-backend    2h ago
-  ● Write API docs for orders endpoint         shop-backend    5h ago
-    Plan database migration                    notes-cli       3d ago
+
+› ● Add dark mode to settings page       weather-app   Dec 17 18:42  just now
+  ● Fix flaky login tests                shop-backend  Dec 17 16:40    2h ago
+  ● Write API docs for orders endpoint   shop-backend  Dec 17 13:15    5h ago
+    Plan database migration              notes-cli     Dec 14 09:30    3d ago
+
  id: 7f3a91c2-5d4e-4b8a-9c61-2e0f8d3b7a45   ● open now (pid 41237, busy)
  dir: /Users/you/projects/weather-app
  ↑/↓ j/k tab move · enter resume · / filter · q quit
 ```
 
-Each row shows the session's title, the project folder it belongs to, and when
-it was last used. A `●` means the session is open in a terminal right now.
+Each row shows the session's title, the project folder it belongs to, the
+date and time it was last used, and how long ago that was. A `●` means the
+session is open in a terminal right now.
 
 ## What you need
 
