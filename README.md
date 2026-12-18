@@ -18,7 +18,7 @@ it, move through the list, and press Enter to resume a session.
 `●` marks a session that is open in a terminal right now.
 
 New here? Start with the
-[getting started guide](https://github.com/YOUR-GITHUB-USERNAME/seshpool/blob/main/GETTING_STARTED.md).
+[getting started guide](https://github.com/rohan9769/seshpool/blob/main/GETTING_STARTED.md).
 
 ## Install
 

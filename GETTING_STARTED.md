@@ -73,7 +73,7 @@ Clone the repository and install it in editable mode (`-e`), so changes you
 make to the code take effect immediately, with no reinstall:
 
 ```sh
-git clone https://github.com/YOUR-GITHUB-USERNAME/seshpool.git
+git clone https://github.com/rohan9769/seshpool.git
 pip3 install -e ./seshpool
 ```
 
