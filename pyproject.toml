@@ -25,8 +25,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/YOUR-GITHUB-USERNAME/seshpool"
-Issues = "https://github.com/YOUR-GITHUB-USERNAME/seshpool/issues"
+Homepage = "https://github.com/rohan9769/seshpool"
+Issues = "https://github.com/rohan9769/seshpool/issues"
 
 [project.scripts]
 seshpool = "seshpool.cli:main"

@@ -12,21 +12,56 @@ from seshpool import __version__
 from seshpool.sessions import Session, ago, discover
 
 
+EPILOG = """\
+examples:
+  seshpool                  pick a session and resume it
+  seshpool --here           pick from sessions started in this folder
+  seshpool list --live      show the sessions open right now
+  seshpool list -n 0        show every session
+  seshpool resume 7f3a91    resume the session whose id starts with 7f3a91
+
+keys in the picker:
+  ↑/↓  j/k  tab/shift-tab   move between sessions
+  g/G  pgup/pgdn            jump to top/bottom, move a page
+  /                         filter by title, project or id (esc clears)
+  enter                     resume the selected session
+  q  esc                    quit
+
+● marks a session that is open in a terminal right now.
+Run `seshpool <command> --help` for help on one command.
+"""
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="seshpool",
-        description="Browse your Claude Code sessions by title and resume one.",
+        description=(
+            "Browse your Claude Code sessions by title and resume one.\n"
+            "With no command, opens the interactive picker."
+        ),
+        epilog=EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("--version", action="version", version=f"seshpool {__version__}")
     add_filters(p, defaults=True)
-    sub = p.add_subparsers(dest="command")
-    for name, help_ in (
-        ("pick", "interactive picker (the default)"),
-        ("list", "print sessions as a table"),
+    sub = p.add_subparsers(dest="command", title="commands", metavar="<command>")
+    for name, help_, desc in (
+        ("pick", "open the interactive picker (the default)",
+         "Open the interactive picker. Enter resumes the selected session."),
+        ("list", "print sessions as a table",
+         "Print sessions as a table: ● if open now, short id, title, project, last used."),
     ):
-        add_filters(sub.add_parser(name, help=help_), defaults=False)
-    r = sub.add_parser("resume", help="resume a session by id (a unique prefix is enough)")
-    r.add_argument("id")
+        add_filters(sub.add_parser(name, help=help_, description=desc), defaults=False)
+    r = sub.add_parser(
+        "resume",
+        help="resume a session by id",
+        description=(
+            "Resume a session by id, without opening the picker. "
+            "The first few characters are enough if they match only one session."
+        ),
+    )
+    r.add_argument("id", help="the session id, or the start of it (see `seshpool list`)")
+    sub.add_parser("help", help="show this help")
     return p
 
 
@@ -36,7 +71,7 @@ def add_filters(p: argparse.ArgumentParser, defaults: bool) -> None:
     # value given before the subcommand with their own default.
     d = (lambda v: v) if defaults else (lambda v: argparse.SUPPRESS)
     p.add_argument(
-        "-n", "--limit", type=int, default=d(50),
+        "-n", "--limit", type=int, default=d(50), metavar="N",
         help="show at most this many recent sessions (default 50, 0 = all)",
     )
     p.add_argument(
@@ -97,7 +132,12 @@ def resume(session: Session) -> int:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "help":
+        parser.print_help()
+        return 0
 
     if args.command == "resume":
         args.limit = 0

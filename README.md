@@ -18,7 +18,7 @@ it, move through the list, and press Enter to resume a session.
 `●` marks a session that is open in a terminal right now.
 
 New here? Start with the
-[getting started guide](https://github.com/rohan9769/seshpool/blob/main/GETTING_STARTED.md).
+[getting started guide](https://github.com/rohan9769/seshpool/blob/HEAD/GETTING_STARTED.md).
 
 ## Install
 
@@ -35,7 +35,7 @@ pipx install seshpool
 
 If pip3 fails with `externally-managed-environment` (Homebrew Python 3.12+,
 most Linux distros), use pipx, uv, or `pip3 install --user seshpool`. See the
-[getting started guide](https://github.com/YOUR-GITHUB-USERNAME/seshpool/blob/main/GETTING_STARTED.md#install)
+[getting started guide](https://github.com/rohan9769/seshpool/blob/HEAD/GETTING_STARTED.md#install)
 for details.
 
 Requirements: macOS or Linux, Python 3.9 or newer, and Claude Code. seshpool
@@ -48,7 +48,7 @@ To work on seshpool itself, clone the repository and install it in editable
 mode, so your changes take effect without reinstalling:
 
 ```sh
-git clone https://github.com/YOUR-GITHUB-USERNAME/seshpool.git
+git clone https://github.com/rohan9769/seshpool.git
 pip3 install -e ./seshpool
 ```
 
@@ -61,6 +61,7 @@ Run the tests with `python3 -m pytest` (install pytest first).
 | `seshpool` | interactive picker; Enter resumes the session you chose |
 | `seshpool list` | print the sessions as a table (also what you get when output is piped) |
 | `seshpool resume <id-prefix>` | resume directly, e.g. `seshpool resume 7f3a91` |
+| `seshpool --help` | list every command, option and picker key (also `seshpool help`) |
 | `--here` | only sessions started in the current directory |
 | `--live` | only sessions open right now |
 | `-n 20` | how many recent sessions to show (default 50, `0` = all) |

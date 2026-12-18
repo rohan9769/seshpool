@@ -107,6 +107,7 @@ To leave without resuming anything, press `q`.
 | See only sessions open right now | `seshpool --live` |
 | Show more (or fewer) sessions | `seshpool -n 100` (`-n 0` shows all) |
 | Resume one you already know | `seshpool resume 7f3a91` (the start of the id is enough) |
+| See every command and option | `seshpool --help` |
 
 The options also work with `list`, e.g. `seshpool list --live`.
 
